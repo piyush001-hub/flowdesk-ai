@@ -12,7 +12,10 @@ import {
   Sparkles,
   Menu,
   X,
+  LogOut,
+  Shield,
 } from "lucide-react"
+import { useAuth } from "@/lib/auth-context"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { ChatbotWidget } from "./chatbot-widget"
@@ -43,6 +46,7 @@ interface DashboardLayoutProps {
 export function DashboardLayout({ children }: DashboardLayoutProps) {
   const pathname = usePathname()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const { user, signOut } = useAuth()
 
   return (
     <div className="min-h-screen animated-gradient-bg">
@@ -81,15 +85,35 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
             })}
           </nav>
 
-          {/* Footer */}
-          <div className="border-t border-sidebar-border p-4">
-            <div className="rounded-lg bg-sidebar-accent px-3 py-2">
-              <p className="text-xs text-sidebar-foreground/70">
-                AI-Powered IT Support
-              </p>
-              <p className="mt-1 text-xs font-medium text-sidebar-foreground">
-                Hackathon Demo Mode
-              </p>
+          {/* User Info & Logout */}
+          <div className="border-t border-sidebar-border p-4 space-y-3">
+            {user && (
+              <div className="rounded-lg bg-sidebar-accent px-3 py-2.5">
+                <p className="text-sm font-medium text-sidebar-foreground truncate">
+                  Welcome, {user.name.split(" ")[0]}
+                </p>
+                <p className="text-xs text-sidebar-foreground/60 truncate">
+                  {user.email}
+                </p>
+              </div>
+            )}
+            <div className="flex gap-2">
+              <Link
+                href="/admin"
+                className="flex-1 flex items-center justify-center gap-2 rounded-lg bg-sidebar-accent px-3 py-2 text-xs font-medium text-sidebar-foreground hover:bg-sidebar-accent/80 transition-colors"
+              >
+                <Shield className="h-3.5 w-3.5" />
+                Admin
+              </Link>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => signOut()}
+                className="flex-1 text-sidebar-foreground hover:bg-sidebar-accent text-xs"
+              >
+                <LogOut className="h-3.5 w-3.5 mr-1.5" />
+                Logout
+              </Button>
             </div>
           </div>
         </div>

@@ -7,6 +7,9 @@ export type Department = "IT Support" | "Network" | "Security" | "Hardware" | "S
 
 export interface Ticket {
   id: string
+  ticketNo: string // Format: FD-2026-XXXXXX
+  userName: string
+  userEmail: string
   source: TicketSource
   intent: string
   department: Department
@@ -15,8 +18,10 @@ export interface Ticket {
   rawMessage: string
   entities: Record<string, string>
   priorityExplanation: string
+  solution?: string
   createdAt: string
   updatedAt: string
+  resolvedAt?: string
   timeline: TimelineEvent[]
 }
 
@@ -49,6 +54,9 @@ export interface DashboardStats {
 export const mockTickets: Ticket[] = [
   {
     id: "TKT-001",
+    ticketNo: "FD-2026-000124",
+    userName: "Rahul Sharma",
+    userEmail: "rahul.sharma@company.com",
     source: "Email",
     intent: "Password Reset",
     department: "IT Support",
@@ -75,6 +83,9 @@ export const mockTickets: Ticket[] = [
   },
   {
     id: "TKT-002",
+    ticketNo: "FD-2026-000125",
+    userName: "Priya Patel",
+    userEmail: "priya.patel@company.com",
     source: "WhatsApp",
     intent: "VPN Connection Issue",
     department: "Network",
@@ -101,6 +112,9 @@ export const mockTickets: Ticket[] = [
   },
   {
     id: "TKT-003",
+    ticketNo: "FD-2026-000126",
+    userName: "Amit Kumar",
+    userEmail: "amit.kumar@company.com",
     source: "Chatbot",
     intent: "Software Installation",
     department: "Software",
@@ -126,6 +140,9 @@ export const mockTickets: Ticket[] = [
   },
   {
     id: "TKT-004",
+    ticketNo: "FD-2026-000127",
+    userName: "Neha Gupta",
+    userEmail: "neha.gupta@company.com",
     source: "Email",
     intent: "Security Breach Report",
     department: "Security",
@@ -152,6 +169,9 @@ export const mockTickets: Ticket[] = [
   },
   {
     id: "TKT-005",
+    ticketNo: "FD-2026-000128",
+    userName: "Vikram Singh",
+    userEmail: "vikram.singh@company.com",
     source: "WhatsApp",
     intent: "Hardware Replacement",
     department: "Hardware",
@@ -177,6 +197,9 @@ export const mockTickets: Ticket[] = [
   },
   {
     id: "TKT-006",
+    ticketNo: "FD-2026-000129",
+    userName: "Ananya Reddy",
+    userEmail: "ananya.reddy@company.com",
     source: "Chatbot",
     intent: "Network Access Request",
     department: "Network",
@@ -203,6 +226,9 @@ export const mockTickets: Ticket[] = [
   },
   {
     id: "TKT-007",
+    ticketNo: "FD-2026-000130",
+    userName: "Sanjay Mehta",
+    userEmail: "sanjay.mehta@company.com",
     source: "Email",
     intent: "Application Error",
     department: "Software",
@@ -229,6 +255,9 @@ export const mockTickets: Ticket[] = [
   },
   {
     id: "TKT-008",
+    ticketNo: "FD-2026-000131",
+    userName: "Kavita Joshi",
+    userEmail: "kavita.joshi@company.com",
     source: "WhatsApp",
     intent: "Printer Issue",
     department: "Hardware",

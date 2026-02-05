@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react"
 import { DashboardLayout } from "@/components/dashboard/dashboard-layout"
+import { AuthGuard } from "@/components/auth-guard"
 import { TicketsTable } from "@/components/dashboard/tickets-table"
 import {
   TicketFiltersBar,
@@ -61,44 +62,46 @@ export default function TicketsPage() {
   }, [filters])
 
   return (
-    <DashboardLayout>
-      <div className="space-y-6">
-        {/* Page Header */}
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">All Tickets</h1>
-          <p className="text-muted-foreground">
-            Every issue is being tracked and handled by our team
-          </p>
+    <AuthGuard>
+      <DashboardLayout>
+        <div className="space-y-6">
+          {/* Page Header */}
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight">All Tickets</h1>
+            <p className="text-muted-foreground">
+              Every issue is being tracked and handled by our team
+            </p>
+          </div>
+
+          {/* Filters */}
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-sm font-medium">Filters</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <TicketFiltersBar filters={filters} onFiltersChange={setFilters} />
+            </CardContent>
+          </Card>
+
+          {/* Results Summary */}
+          <div className="flex items-center justify-between">
+            <p className="text-sm text-muted-foreground">
+              Showing{" "}
+              <span className="font-medium text-foreground">
+                {filteredTickets.length}
+              </span>{" "}
+              of{" "}
+              <span className="font-medium text-foreground">
+                {mockTickets.length}
+              </span>{" "}
+              tickets
+            </p>
+          </div>
+
+          {/* Tickets Table */}
+          <TicketsTable tickets={filteredTickets} />
         </div>
-
-        {/* Filters */}
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium">Filters</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <TicketFiltersBar filters={filters} onFiltersChange={setFilters} />
-          </CardContent>
-        </Card>
-
-        {/* Results Summary */}
-        <div className="flex items-center justify-between">
-          <p className="text-sm text-muted-foreground">
-            Showing{" "}
-            <span className="font-medium text-foreground">
-              {filteredTickets.length}
-            </span>{" "}
-            of{" "}
-            <span className="font-medium text-foreground">
-              {mockTickets.length}
-            </span>{" "}
-            tickets
-          </p>
-        </div>
-
-        {/* Tickets Table */}
-        <TicketsTable tickets={filteredTickets} />
-      </div>
-    </DashboardLayout>
+      </DashboardLayout>
+    </AuthGuard>
   )
 }
