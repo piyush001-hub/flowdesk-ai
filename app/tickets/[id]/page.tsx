@@ -41,7 +41,7 @@ export default async function TicketDetailPage({ params }: TicketDetailPageProps
                 <PriorityBadge priority={ticket.priority} />
                 <StatusBadge status={ticket.status} />
               </div>
-              <p className="text-muted-foreground">{ticket.intent}</p>
+              <p className="text-muted-foreground">Your issue is being handled with care</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -109,8 +109,11 @@ export default async function TicketDetailPage({ params }: TicketDetailPageProps
             <Card>
               <CardHeader className="pb-3">
                 <CardTitle className="text-base font-semibold">
-                  Priority Explanation
+                  Why This Priority?
                 </CardTitle>
+                <p className="text-sm text-muted-foreground">
+                  Our AI explained its decision in simple terms
+                </p>
               </CardHeader>
               <CardContent>
                 <div className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4">
@@ -178,6 +181,15 @@ export default async function TicketDetailPage({ params }: TicketDetailPageProps
               </CardHeader>
               <CardContent>
                 <TicketTimeline events={ticket.timeline} />
+              </CardContent>
+            </Card>
+
+            {/* Reassurance Card */}
+            <Card className="border-emerald-200 bg-emerald-50">
+              <CardContent className="pt-4">
+                <p className="text-sm leading-relaxed text-emerald-800">
+                  You don&apos;t need to follow up. We&apos;ll keep you updated via email as your issue progresses.
+                </p>
               </CardContent>
             </Card>
           </div>

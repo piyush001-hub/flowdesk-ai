@@ -1,6 +1,7 @@
 import { DashboardLayout } from "@/components/dashboard/dashboard-layout"
 import { StatsCard } from "@/components/dashboard/stats-card"
 import { ActivityFeed } from "@/components/dashboard/activity-feed"
+import { HelpContactCard } from "@/components/dashboard/help-contact-card"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { PriorityBadge } from "@/components/dashboard/priority-badge"
 import { SourceBadge } from "@/components/dashboard/source-badge"
@@ -10,6 +11,7 @@ import {
   AlertTriangle,
   Clock,
   ArrowRight,
+  Sparkles,
 } from "lucide-react"
 import Link from "next/link"
 import {
@@ -30,11 +32,19 @@ export default function DashboardPage() {
     <DashboardLayout>
       <div className="space-y-8">
         {/* Page Header */}
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
-          <p className="text-muted-foreground">
-            Overview of your IT support operations
-          </p>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight text-balance">
+              We&apos;re here to help
+            </h1>
+            <p className="text-muted-foreground">
+              Your IT support dashboard - everything you need in one place
+            </p>
+          </div>
+          <div className="flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-sm text-emerald-700">
+            <Sparkles className="h-4 w-4" />
+            <span>AI-Powered Support Active</span>
+          </div>
         </div>
 
         {/* Stats Cards */}
@@ -127,42 +137,50 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* AI Performance Summary */}
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-base font-semibold">
-              AI Processing Summary
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid gap-6 md:grid-cols-4">
-              <div className="space-y-1">
-                <p className="text-2xl font-bold text-primary">98.2%</p>
-                <p className="text-sm text-muted-foreground">
-                  Routing Accuracy
-                </p>
+        {/* AI Performance Summary & Help Card */}
+        <div className="grid gap-6 lg:grid-cols-3">
+          <Card className="lg:col-span-2 card-hover">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base font-semibold">
+                AI Processing Summary
+              </CardTitle>
+              <p className="text-sm text-muted-foreground">
+                Your issues are being handled with care
+              </p>
+            </CardHeader>
+            <CardContent>
+              <div className="grid gap-6 md:grid-cols-4">
+                <div className="space-y-1">
+                  <p className="text-2xl font-bold text-primary">98.2%</p>
+                  <p className="text-sm text-muted-foreground">
+                    Routing Accuracy
+                  </p>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-2xl font-bold text-emerald-600">142ms</p>
+                  <p className="text-sm text-muted-foreground">
+                    Avg. Processing Time
+                  </p>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-2xl font-bold text-amber-600">24</p>
+                  <p className="text-sm text-muted-foreground">
+                    Tickets Today
+                  </p>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-2xl font-bold">3</p>
+                  <p className="text-sm text-muted-foreground">
+                    Active Channels
+                  </p>
+                </div>
               </div>
-              <div className="space-y-1">
-                <p className="text-2xl font-bold text-emerald-600">142ms</p>
-                <p className="text-sm text-muted-foreground">
-                  Avg. Processing Time
-                </p>
-              </div>
-              <div className="space-y-1">
-                <p className="text-2xl font-bold text-amber-600">24</p>
-                <p className="text-sm text-muted-foreground">
-                  Tickets Today
-                </p>
-              </div>
-              <div className="space-y-1">
-                <p className="text-2xl font-bold">3</p>
-                <p className="text-sm text-muted-foreground">
-                  Active Channels
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+
+          {/* Help Contact Card */}
+          <HelpContactCard />
+        </div>
       </div>
     </DashboardLayout>
   )

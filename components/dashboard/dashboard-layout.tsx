@@ -15,6 +15,7 @@ import {
 } from "lucide-react"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
+import { ChatbotWidget } from "./chatbot-widget"
 
 // Navigation items for the sidebar
 const navItems = [
@@ -157,6 +158,9 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
       <main className="min-h-screen pt-16 lg:pl-64 lg:pt-0">
         <div className="p-4 lg:p-8">{children}</div>
       </main>
+
+      {/* Chatbot Widget */}
+      <ChatbotWidget />
     </div>
   )
 }

@@ -28,7 +28,7 @@ export function StatsCard({
   }
 
   return (
-    <Card className="transition-shadow hover:shadow-md">
+    <Card className="card-hover">
       <CardContent className="p-6">
         <div className="flex items-start justify-between">
           <div className="space-y-2">

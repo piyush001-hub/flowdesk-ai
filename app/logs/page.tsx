@@ -59,9 +59,9 @@ export default function LogsPage() {
       <div className="space-y-6">
         {/* Page Header */}
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">AI Logs</h1>
+          <h1 className="text-2xl font-bold tracking-tight">AI Processing Logs</h1>
           <p className="text-muted-foreground">
-            View AI processing logs and outputs
+            See how our AI understands and processes your requests
           </p>
         </div>
 

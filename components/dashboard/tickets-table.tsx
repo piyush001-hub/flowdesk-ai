@@ -49,7 +49,7 @@ export function TicketsTable({ tickets }: TicketsTableProps) {
         </TableHeader>
         <TableBody>
           {tickets.map((ticket) => (
-            <TableRow key={ticket.id} className="group">
+            <TableRow key={ticket.id} className="group cursor-pointer transition-colors hover:bg-muted/50">
               <TableCell>
                 <Link
                   href={`/tickets/${ticket.id}`}

@@ -65,9 +65,9 @@ export default function TicketsPage() {
       <div className="space-y-6">
         {/* Page Header */}
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Tickets</h1>
+          <h1 className="text-2xl font-bold tracking-tight">All Tickets</h1>
           <p className="text-muted-foreground">
-            Manage and track all support tickets
+            Every issue is being tracked and handled by our team
           </p>
         </div>
 
