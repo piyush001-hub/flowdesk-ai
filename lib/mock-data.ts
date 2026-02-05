@@ -5,6 +5,14 @@ export type TicketPriority = "Low" | "Medium" | "High"
 export type TicketStatus = "Open" | "In Progress" | "Resolved" | "Closed"
 export type Department = "IT Support" | "Network" | "Security" | "Hardware" | "Software"
 
+export interface AssignedStaff {
+  name: string
+  phone: string
+  email: string
+  department: string
+  location: string
+}
+
 export interface Ticket {
   id: string
   ticketNo: string // Format: FD-2026-XXXXXX
@@ -12,12 +20,14 @@ export interface Ticket {
   userEmail: string
   source: TicketSource
   intent: string
+  category: string // Network / Internet / Hardware / Software
   department: Department
   priority: TicketPriority
   status: TicketStatus
   rawMessage: string
   entities: Record<string, string>
   priorityExplanation: string
+  assignedStaff: AssignedStaff
   solution?: string
   createdAt: string
   updatedAt: string
@@ -59,8 +69,16 @@ export const mockTickets: Ticket[] = [
     userEmail: "rahul.sharma@company.com",
     source: "Email",
     intent: "Password Reset",
+    category: "Software",
     department: "IT Support",
     priority: "High",
+    assignedStaff: {
+      name: "Amit Verma",
+      phone: "+919876543210",
+      email: "amit.verma@company.com",
+      department: "IT Support",
+      location: "Mumbai Office - Floor 3"
+    },
     status: "Open",
     rawMessage: "Hi, I've been locked out of my account for the past 2 hours and I have an urgent client presentation in 30 minutes. I've tried resetting my password but the email never arrives. Please help ASAP!",
     entities: {
@@ -88,8 +106,16 @@ export const mockTickets: Ticket[] = [
     userEmail: "priya.patel@company.com",
     source: "WhatsApp",
     intent: "VPN Connection Issue",
+    category: "Network",
     department: "Network",
     priority: "Medium",
+    assignedStaff: {
+      name: "Sneha Kapoor",
+      phone: "+919876543211",
+      email: "sneha.kapoor@company.com",
+      department: "Network",
+      location: "Pune Office - Floor 2"
+    },
     status: "In Progress",
     rawMessage: "My VPN keeps disconnecting every few minutes when I'm working from home. It started happening after the latest update. Makes it hard to access the company files.",
     entities: {
@@ -117,8 +143,16 @@ export const mockTickets: Ticket[] = [
     userEmail: "amit.kumar@company.com",
     source: "Chatbot",
     intent: "Software Installation",
+    category: "Software",
     department: "Software",
     priority: "Low",
+    assignedStaff: {
+      name: "Raj Malhotra",
+      phone: "+919876543212",
+      email: "raj.malhotra@company.com",
+      department: "Software",
+      location: "Delhi Office - Floor 1"
+    },
     status: "Resolved",
     rawMessage: "Hello, I would like to request installation of Adobe Creative Suite on my workstation. My employee ID is EMP-4521. No rush, whenever you have time is fine.",
     entities: {
@@ -145,8 +179,16 @@ export const mockTickets: Ticket[] = [
     userEmail: "neha.gupta@company.com",
     source: "Email",
     intent: "Security Breach Report",
+    category: "Network",
     department: "Security",
     priority: "High",
+    assignedStaff: {
+      name: "Vikram Singh",
+      phone: "+919876543213",
+      email: "vikram.singh@company.com",
+      department: "Security",
+      location: "Mumbai Office - Floor 5"
+    },
     status: "Open",
     rawMessage: "URGENT: I received a suspicious email that looked like it was from our CEO asking me to wire money. I didn't click anything but I'm worried. The email address looked slightly different. This could be a phishing attack targeting our company.",
     entities: {
@@ -174,8 +216,16 @@ export const mockTickets: Ticket[] = [
     userEmail: "vikram.singh@company.com",
     source: "WhatsApp",
     intent: "Hardware Replacement",
+    category: "Hardware",
     department: "Hardware",
     priority: "Medium",
+    assignedStaff: {
+      name: "Priya Sharma",
+      phone: "+919876543214",
+      email: "priya.sharma@company.com",
+      department: "Hardware",
+      location: "Pune Office - Floor 1"
+    },
     status: "Open",
     rawMessage: "My laptop keyboard has several keys that stopped working - the 'E', 'T', and spacebar. Currently using an external keyboard but need this fixed when possible.",
     entities: {
@@ -202,8 +252,16 @@ export const mockTickets: Ticket[] = [
     userEmail: "ananya.reddy@company.com",
     source: "Chatbot",
     intent: "Network Access Request",
+    category: "Network",
     department: "Network",
     priority: "Low",
+    assignedStaff: {
+      name: "Karan Mehta",
+      phone: "+919876543215",
+      email: "karan.mehta@company.com",
+      department: "Network",
+      location: "Delhi Office - Floor 3"
+    },
     status: "Closed",
     rawMessage: "I need access to the shared drive for the marketing team. I'm a new hire starting next Monday. My manager is Sarah Johnson from the Marketing department.",
     entities: {
@@ -225,14 +283,22 @@ export const mockTickets: Ticket[] = [
     ]
   },
   {
-    id: "TKT-007",
-    ticketNo: "FD-2026-000130",
-    userName: "Sanjay Mehta",
-    userEmail: "sanjay.mehta@company.com",
-    source: "Email",
-    intent: "Application Error",
+id: "TKT-007",
+  ticketNo: "FD-2026-000130",
+  userName: "Sanjay Mehta",
+  userEmail: "sanjay.mehta@company.com",
+  source: "Email",
+  intent: "Application Error",
+  category: "Software",
+  department: "Software",
+  priority: "High",
+  assignedStaff: {
+    name: "Deepa Nair",
+    phone: "+919876543216",
+    email: "deepa.nair@company.com",
     department: "Software",
-    priority: "High",
+    location: "Mumbai Office - Floor 2"
+  },
     status: "In Progress",
     rawMessage: "The CRM system is completely down for our entire sales team. We cannot access any customer data or log any calls. This is affecting 50+ users and we have deals closing today!",
     entities: {
@@ -254,12 +320,20 @@ export const mockTickets: Ticket[] = [
     ]
   },
   {
-    id: "TKT-008",
-    ticketNo: "FD-2026-000131",
-    userName: "Kavita Joshi",
-    userEmail: "kavita.joshi@company.com",
-    source: "WhatsApp",
-    intent: "Printer Issue",
+id: "TKT-008",
+  ticketNo: "FD-2026-000131",
+  userName: "Kavita Joshi",
+  userEmail: "kavita.joshi@company.com",
+  source: "WhatsApp",
+  intent: "Printer Issue",
+  category: "Hardware",
+  assignedStaff: {
+    name: "Rahul Desai",
+    phone: "+919876543217",
+    email: "rahul.desai@company.com",
+    department: "Hardware",
+    location: "Pune Office - Floor 3"
+  },
     department: "Hardware",
     priority: "Low",
     status: "Open",

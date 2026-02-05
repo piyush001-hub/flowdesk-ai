@@ -4,6 +4,8 @@ import { DashboardLayout } from "@/components/dashboard/dashboard-layout"
 import { StatsCard } from "@/components/dashboard/stats-card"
 import { ActivityFeed } from "@/components/dashboard/activity-feed"
 import { HelpContactCard } from "@/components/dashboard/help-contact-card"
+import { QuickAIAnswers } from "@/components/dashboard/quick-ai-answers"
+import { InquirySection } from "@/components/dashboard/inquiry-section"
 import { AuthGuard } from "@/components/auth-guard"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { PriorityBadge } from "@/components/dashboard/priority-badge"
@@ -23,9 +25,11 @@ import {
   mockTickets,
   formatRelativeTime,
 } from "@/lib/mock-data"
+import { useAuth } from "@/lib/auth-context"
 
 export default function DashboardPage() {
-  // FlowDesk AI Dashboard - IT Support Automation
+  const { user } = useAuth()
+  
   // Get the latest high priority tickets
   const highPriorityTickets = mockTickets
     .filter((t) => t.priority === "High" && t.status !== "Closed")
@@ -39,10 +43,10 @@ export default function DashboardPage() {
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h1 className="text-2xl font-bold tracking-tight text-balance">
-                We&apos;ve got you covered
+                Welcome back{user ? `, ${user.name.split(" ")[0]}` : ""}
               </h1>
               <p className="text-muted-foreground">
-                Relax - your IT support is being handled intelligently and with care
+                Your IT support dashboard - we&apos;ve got you covered
               </p>
             </div>
             <div className="flex items-center gap-2 rounded-full bg-gradient-to-r from-primary/10 to-indigo-500/10 border border-primary/20 px-4 py-2 text-sm text-primary animate-ai-pulse">
@@ -55,6 +59,14 @@ export default function DashboardPage() {
               <span className="font-medium">AI Assistant Active</span>
             </div>
           </div>
+
+          {/* Quick AI Answers Section */}
+          <div data-ai-section>
+            <QuickAIAnswers />
+          </div>
+
+          {/* Inquiry Section */}
+          <InquirySection />
 
           {/* Stats Cards */}
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -125,8 +137,8 @@ export default function DashboardPage() {
                         <div className="flex items-start justify-between gap-2">
                           <div className="space-y-1">
                             <div className="flex items-center gap-2">
-                              <span className="text-xs font-medium text-muted-foreground">
-                                {ticket.id}
+                              <span className="text-xs font-mono text-muted-foreground">
+                                {ticket.ticketNo}
                               </span>
                               <PriorityBadge priority={ticket.priority} />
                             </div>
