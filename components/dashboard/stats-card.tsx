@@ -21,10 +21,10 @@ export function StatsCard({
   variant = "default",
 }: StatsCardProps) {
   const iconStyles = {
-    default: "bg-muted text-muted-foreground",
-    primary: "bg-primary/10 text-primary",
-    warning: "bg-amber-50 text-amber-600",
-    success: "bg-emerald-50 text-emerald-600",
+    default: "bg-gradient-to-br from-muted to-muted/50 text-muted-foreground",
+    primary: "bg-gradient-to-br from-primary/15 to-indigo-500/15 text-primary",
+    warning: "bg-gradient-to-br from-amber-100 to-amber-50 text-amber-600",
+    success: "bg-gradient-to-br from-emerald-100 to-emerald-50 text-emerald-600",
   }
 
   return (

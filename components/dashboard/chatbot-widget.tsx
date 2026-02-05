@@ -33,6 +33,19 @@ export function ChatbotWidget() {
     scrollToBottom()
   }, [chat])
 
+  // Simple check if message seems IT-related
+  const isITRelated = (text: string): boolean => {
+    const itKeywords = [
+      "computer", "laptop", "password", "login", "wifi", "network", "printer",
+      "software", "install", "error", "crash", "slow", "frozen", "email",
+      "outlook", "vpn", "access", "account", "system", "update", "monitor",
+      "keyboard", "mouse", "screen", "internet", "connection", "file", "folder",
+      "drive", "storage", "backup", "security", "virus", "malware", "reset"
+    ]
+    const lowerText = text.toLowerCase()
+    return itKeywords.some(keyword => lowerText.includes(keyword))
+  }
+
   const sendMessage = async () => {
     if (!message.trim()) return
 
@@ -41,22 +54,28 @@ export function ChatbotWidget() {
     setMessage("")
     setIsTyping(true)
 
-    // Simulate API call - in production, this would call your backend
-    // await fetch("/api/ticket", {
-    //   method: "POST",
-    //   headers: { "Content-Type": "application/json" },
-    //   body: JSON.stringify({ source: "chatbot", message: userMessage })
-    // })
+    // Check if IT-related
+    const isIT = isITRelated(userMessage)
 
     setTimeout(() => {
       setIsTyping(false)
-      setChat((prev) => [
-        ...prev,
-        {
-          sender: "bot",
-          text: "Thanks for sharing! I've created a support ticket and our IT team is working on it. You'll receive updates via email. Is there anything else I can help with?",
-        },
-      ])
+      if (isIT) {
+        setChat((prev) => [
+          ...prev,
+          {
+            sender: "bot",
+            text: "Got it! I've created a support ticket for you. Our IT team is already on it - you'll receive email updates as we make progress. You don't need to follow up; we've got you covered. Is there anything else I can help with?",
+          },
+        ])
+      } else {
+        setChat((prev) => [
+          ...prev,
+          {
+            sender: "bot",
+            text: "Thanks for reaching out! This doesn't seem to be an IT-related issue, but I want to make sure you get the help you need. For HR questions, please contact hr@company.com. For facilities, try facilities@company.com. If this actually is an IT issue, could you describe the technical problem you're experiencing?",
+          },
+        ])
+      }
     }, 1200)
   }
 
@@ -77,10 +96,13 @@ export function ChatbotWidget() {
         )}
       >
         {/* Header */}
-        <div className="bg-primary px-4 py-3 flex items-center justify-between">
+        <div className="bg-gradient-to-r from-primary to-indigo-500 px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-medium text-primary-foreground">IT Support Assistant</span>
+            <div className="relative">
+              <div className="w-2 h-2 rounded-full bg-emerald-400" />
+              <div className="absolute inset-0 w-2 h-2 rounded-full bg-emerald-400 animate-ping opacity-75" />
+            </div>
+            <span className="font-medium text-primary-foreground">AI Support Assistant</span>
           </div>
           <Button
             variant="ghost"
@@ -143,17 +165,18 @@ export function ChatbotWidget() {
       </div>
 
       {/* Floating Button */}
-      <Button
+      <button
+        type="button"
         onClick={() => setOpen(!open)}
-        size="icon"
         className={cn(
-          "h-14 w-14 rounded-full shadow-lg transition-all duration-300 hover:scale-105",
+          "h-14 w-14 rounded-full shadow-lg transition-all duration-300 hover:scale-105 flex items-center justify-center",
+          "bg-gradient-to-br from-primary to-indigo-500 text-primary-foreground",
           open && "rotate-0",
-          !open && "animate-pulse-subtle"
+          !open && "animate-ai-glow"
         )}
       >
         {open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
-      </Button>
+      </button>
     </div>
   )
 }

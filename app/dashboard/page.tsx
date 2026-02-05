@@ -35,15 +35,20 @@ export default function DashboardPage() {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-balance">
-              We&apos;re here to help
+              We&apos;ve got you covered
             </h1>
             <p className="text-muted-foreground">
-              Your IT support dashboard - everything you need in one place
+              Relax - your IT support is being handled intelligently and with care
             </p>
           </div>
-          <div className="flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-sm text-emerald-700">
-            <Sparkles className="h-4 w-4" />
-            <span>AI-Powered Support Active</span>
+          <div className="flex items-center gap-2 rounded-full bg-gradient-to-r from-primary/10 to-indigo-500/10 border border-primary/20 px-4 py-2 text-sm text-primary animate-ai-pulse">
+            <div className="relative">
+              <Sparkles className="h-4 w-4" />
+              <div className="absolute inset-0 animate-ping">
+                <Sparkles className="h-4 w-4 opacity-50" />
+              </div>
+            </div>
+            <span className="font-medium">AI Assistant Active</span>
           </div>
         </div>
 

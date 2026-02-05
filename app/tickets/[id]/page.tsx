@@ -7,7 +7,7 @@ import { SourceBadge } from "@/components/dashboard/source-badge"
 import { TicketTimeline } from "@/components/dashboard/ticket-timeline"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { ArrowLeft, Building2, Clock, MessageSquare } from "lucide-react"
+import { ArrowLeft, Building2, Clock, MessageSquare, Sparkles } from "lucide-react"
 import { getTicketById, formatDate } from "@/lib/mock-data"
 
 interface TicketDetailPageProps {
@@ -185,11 +185,22 @@ export default async function TicketDetailPage({ params }: TicketDetailPageProps
             </Card>
 
             {/* Reassurance Card */}
-            <Card className="border-emerald-200 bg-emerald-50">
-              <CardContent className="pt-4">
-                <p className="text-sm leading-relaxed text-emerald-800">
-                  You don&apos;t need to follow up. We&apos;ll keep you updated via email as your issue progresses.
-                </p>
+            <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-indigo-500/5 overflow-hidden relative">
+              <div className="absolute top-0 right-0 w-20 h-20 bg-primary/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
+              <CardContent className="pt-4 relative">
+                <div className="flex items-start gap-3">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 animate-ai-pulse">
+                    <Sparkles className="h-4 w-4 text-primary" />
+                  </div>
+                  <div className="space-y-1">
+                    <p className="font-medium text-sm text-foreground">
+                      You can relax - we&apos;ve got this
+                    </p>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      No need to follow up or check back. Our AI is monitoring your ticket around the clock, and you&apos;ll receive email updates at every step. Your issue is in good hands.
+                    </p>
+                  </div>
+                </div>
               </CardContent>
             </Card>
           </div>

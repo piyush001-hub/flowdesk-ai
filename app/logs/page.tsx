@@ -13,7 +13,8 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { EmptyState } from "@/components/dashboard/empty-state"
-import { Search, ScrollText } from "lucide-react"
+import { Search, ScrollText, Sparkles } from "lucide-react"
+import { AIActivityIndicator } from "@/components/dashboard/ai-activity-indicator"
 import { mockAILogs, type AILogEntry } from "@/lib/mock-data"
 
 type ActionType = AILogEntry["actionType"] | "all"
@@ -58,11 +59,20 @@ export default function LogsPage() {
     <DashboardLayout>
       <div className="space-y-6">
         {/* Page Header */}
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">AI Processing Logs</h1>
-          <p className="text-muted-foreground">
-            See how our AI understands and processes your requests
-          </p>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight">AI Processing Logs</h1>
+            <p className="text-muted-foreground">
+              Watch how our AI carefully understands and handles each request
+            </p>
+          </div>
+          <div className="flex items-center gap-3 rounded-xl border border-primary/20 bg-gradient-to-r from-primary/5 to-indigo-500/5 px-4 py-2.5">
+            <AIActivityIndicator status="processing" size="sm" />
+            <div className="text-sm">
+              <p className="font-medium text-foreground">Processing Active</p>
+              <p className="text-xs text-muted-foreground">AI analyzing requests in real-time</p>
+            </div>
+          </div>
         </div>
 
         {/* Filters */}
