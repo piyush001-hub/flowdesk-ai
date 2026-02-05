@@ -20,6 +20,7 @@ import {
 } from "@/lib/mock-data"
 
 export default function DashboardPage() {
+  // FlowDesk AI Dashboard - IT Support Automation
   // Get the latest high priority tickets
   const highPriorityTickets = mockTickets
     .filter((t) => t.priority === "High" && t.status !== "Closed")
